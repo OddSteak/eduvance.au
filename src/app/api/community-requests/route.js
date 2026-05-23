@@ -15,7 +15,7 @@ async function verifyStaffAuth(request) {
     if (error || !user) return null;
 
     // Verify user is staff
-    const { data: staffData } = await supabaseAdmin
+    const { data: staffData } = await getSupabaseAdmin()
       .from('staff_users')
       .select('id, username, role')
       .eq('id', user.id)
@@ -37,7 +37,7 @@ export async function GET(request) {
       );
     }
 
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from('community_resource_requests')
       .select('*')
       .eq('approved', "Unapproved")
@@ -82,7 +82,7 @@ export async function PUT(request) {
 
     if (action === 'approve') {
       // Get the request first
-      const { data: requestData, error: fetchError } = await supabaseAdmin
+      const { data: requestData, error: fetchError } = await getSupabaseAdmin()
         .from('community_resource_requests')
         .select('*')
         .eq('id', id)
@@ -96,7 +96,7 @@ export async function PUT(request) {
       }
 
       // Update the request
-      const { error: updateError } = await supabaseAdmin
+      const { error: updateError } = await getSupabaseAdmin()
         .from('community_resource_requests')
         .update({ 
           approved: "Pending", 
@@ -113,7 +113,7 @@ export async function PUT(request) {
       }
 
       // Insert into resources table
-      const { error: insertError } = await supabaseAdmin
+      const { error: insertError } = await getSupabaseAdmin()
         .from('resources')
         .insert({
           title: requestData.title,
@@ -143,7 +143,7 @@ export async function PUT(request) {
         );
       }
 
-      const { error } = await supabaseAdmin
+      const { error } = await getSupabaseAdmin()
         .from('community_resource_requests')
         .update({ 
           rejection_reason, 
@@ -162,7 +162,7 @@ export async function PUT(request) {
       return NextResponse.json({ message: 'Request rejected successfully' });
 
     } else if (action === 'update') {
-      const { error } = await supabaseAdmin
+      const { error } = await getSupabaseAdmin()
         .from('community_resource_requests')
         .update(updateData)
         .eq('id', id);

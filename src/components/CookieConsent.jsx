@@ -43,7 +43,7 @@ const CookieConsent = () => {
     localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
     setShowModal(false);
     setShowDetails(false);
-    
+
     // Initialize tracking based on preferences
     if (preferences.analytics || preferences.marketing) {
       initializeTracking();
@@ -61,8 +61,8 @@ const CookieConsent = () => {
   return (
     <>
       {/* Blur overlay */}
-      <div 
-        className="fixed inset-0 z-40" 
+      <div
+        className="fixed inset-0 z-40"
         style={{
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
@@ -84,11 +84,11 @@ const CookieConsent = () => {
                 Cookie Preferences
               </h3>
               <p className="text-gray-600 leading-relaxed">
-                We use cookies to enhance your experience and analyze our traffic. 
+                We use cookies to enhance your experience and analyze our traffic.
                 Choose your preferences below.
               </p>
             </div>
-            
+
             <div className="space-y-3 mb-8">
               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                 <div className="flex items-center">
@@ -179,7 +179,7 @@ const CookiePreferences = ({ onSave, onCancel }) => {
           Choose which cookies to allow
         </p>
       </div>
-      
+
       <div className="space-y-3 mb-6">
         <CookieCategory
           title="Necessary"
@@ -189,7 +189,7 @@ const CookiePreferences = ({ onSave, onCancel }) => {
           disabled={true}
           color="green"
         />
-        
+
         <CookieCategory
           title="Analytics"
           description="Help us understand usage"
@@ -197,7 +197,7 @@ const CookiePreferences = ({ onSave, onCancel }) => {
           onToggle={() => handleToggle('analytics')}
           color="blue"
         />
-        
+
         <CookieCategory
           title="Marketing"
           description="Show relevant ads"
@@ -205,7 +205,7 @@ const CookiePreferences = ({ onSave, onCancel }) => {
           onToggle={() => handleToggle('marketing')}
           color="purple"
         />
-        
+
         <CookieCategory
           title="Functional"
           description="Enhanced features"
@@ -214,7 +214,7 @@ const CookiePreferences = ({ onSave, onCancel }) => {
           color="orange"
         />
       </div>
-      
+
       <div className="flex flex-col gap-2">
         <button
           onClick={handleSave}
@@ -236,7 +236,7 @@ const CookiePreferences = ({ onSave, onCancel }) => {
 const CookieCategory = ({ title, description, enabled, onToggle, disabled = false, color = "blue" }) => {
   const colorClasses = {
     green: "bg-green-500",
-    blue: "bg-blue-500", 
+    blue: "bg-blue-500",
     purple: "bg-purple-500",
     orange: "bg-orange-500"
   };

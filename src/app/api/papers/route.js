@@ -15,7 +15,7 @@ async function verifyStaffAuth(request) {
     if (error || !user) return null;
 
     // Verify user is staff
-    const { data: staffData } = await supabaseAdmin
+    const { data: staffData } = await getSupabaseAdmin()
       .from('staff_users')
       .select('id, username, role')
       .eq('id', user.id)
@@ -53,7 +53,7 @@ export async function POST(request) {
       );
     }
 
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from('papers')
       .insert({
         subject_id,

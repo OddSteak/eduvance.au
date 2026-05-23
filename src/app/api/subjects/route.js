@@ -3,7 +3,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-server';
 
 export async function GET(request) {
   try {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await getSupabaseAdmin()
       .from('subjects')
       .select('id, name, code, syllabus_type, units')
       .order('name', { ascending: true });
