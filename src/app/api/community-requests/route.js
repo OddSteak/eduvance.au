@@ -162,9 +162,10 @@ export async function PUT(request) {
       return NextResponse.json({ message: 'Request rejected successfully' });
 
     } else if (action === 'update') {
+      const { title, link, description, resource_type, subject_id, unit_chapter_name } = updateData;
       const { error } = await getSupabaseAdmin()
         .from('community_resource_requests')
-        .update(updateData)
+        .update({ title, link, description, resource_type, subject_id, unit_chapter_name })
         .eq('id', id);
 
       if (error) {
